@@ -101,6 +101,8 @@ w: {
     }
     
     .layerblendmode         : skip 2
+    .random1                : skip 2
+    .random2                : skip 2
     
     .player: {
         print "player start ", pc

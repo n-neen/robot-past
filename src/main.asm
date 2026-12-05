@@ -12,6 +12,9 @@ main: {
     phk
     plb
     
+    jsr layerblending
+    jsl rng
+    
     lda w_glow_enable
     beq .noglow
     jsl glow_top
@@ -21,8 +24,6 @@ main: {
     beq .nohdma
     jsl hdma_top
     .nohdma:
-    
-    jsr layerblending
     
     lda w_programstate
     asl
@@ -312,6 +313,22 @@ setuptitle: {
     jsr screenoff
     jsr disablenmi
     
+    
+    ;============================= load title palette ============================
+    lda #bank(titledata_pal)
+    ldx #titledata_pal
+    jsl load_romtocolorbuffer
+    
+    ;load bg3palette
+    ;inline because frudge it we'll do it live
+    ldx #$0020
+    -
+    lda.l titledata_pal+$20,x
+    sta w_cgrambuffer,x
+    dex
+    dex
+    bpl -
+    
     ;============================== load bg1 tilemap =============================
     ;tilemap to buffer
     lda #bank(titledata_bg1map)
@@ -338,6 +355,13 @@ setuptitle: {
         
     lda #datasize(titledata_bg1gfx)
     jsl load_romtobuffer
+    
+    print "decompression test: ", pc
+    
+    ;ldx #titledata_bg1gfx                   ;src ptr
+    ;ldy #l_decompressionbuffer              ;dest ptr
+    ;lda #bank(titledata_bg1gfx)|(bank(l_decompressionbuffer)<<8)
+    ;jsl lz4_decompress
     
     ;load title bg1 graphics to vram
     lda #datasize(titledata_bg1gfx)     ;gfx size
@@ -390,21 +414,6 @@ setuptitle: {
     lda #datasize(titledata_bg3map)     ;tilemap size
     ldx #!bg3tilemap                    ;destination in vram
     jsl load_levelbuffertovram          ;dma tilemap to vram
-    
-    ;============================= load title palette ============================
-    lda #bank(titledata_pal)
-    ldx #titledata_pal
-    jsl load_romtocolorbuffer
-    
-    ;load bg3palette
-    ;inline because frudge it we'll do it live
-    ldx #$0020
-    -
-    lda.l titledata_pal+$20,x
-    sta w_cgrambuffer,x
-    dex
-    dex
-    bpl -
     
     
     ;=================== load title sprite graphics ==============================

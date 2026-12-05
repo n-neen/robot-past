@@ -34,6 +34,7 @@ org $808000                             ;main system bank
     incsrc "./src/oam.asm"
     incsrc "./src/scroll.asm"
     incsrc "./src/loading.asm"
+    incsrc "./src/lz4.asm"
     incsrc "./src/player.asm"
     incsrc "./src/messagebox.asm"
     incsrc "./src/objects.asm"          ;also contains inc for obj_def.asm for individual objects
@@ -41,6 +42,7 @@ org $808000                             ;main system bank
     incsrc "./src/speech.asm"
     incsrc "./src/title.asm"
     incsrc "./src/scene_init_routines.asm"
+    incsrc "./src/random.asm"
     
     incsrc "./src/shot/shot.asm"
         incsrc "./src/shot/common.asm"

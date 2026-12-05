@@ -219,6 +219,12 @@ init: {
     }
     rep #$20
     
+    lda #$1234
+    sta w_random1
+    
+    lda #$5678
+    sta w_random2
+    
     ;check if sram is initialized, and if not, initialize it
     
     jsl checksram

@@ -5,6 +5,7 @@ titledata: {
     .bg3map:        incbin "./data/map/title_bg3.map"
     
     .bg1gfx:        incbin "./data/gfx/title_bg1.gfx"
+    ;.bg1gfx:        incbin "./data/gfx/title_bg1.gfx.lz4"
     .bg3gfx:        incbin "./data/gfx/title_bg3.gfx"
     
     .pal:           incbin "./data/pal/title.pal"

@@ -274,6 +274,9 @@ load: {
         plb
         plb     ;db = palette bank
         
+        ;wait... why did i set db here
+        ;no seriously, how does this work at all?
+        
         ldy #$00e0
         ldx #$00e0
         

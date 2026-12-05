@@ -332,6 +332,10 @@ irq: {
 
 nmi: {
     rep #$30
+    
+    jml .setbank
+    .setbank:
+    
     phb
     pha
     phx
@@ -339,9 +343,6 @@ nmi: {
     
     phk
     plb
-    
-    jml .setbank
-    .setbank:
     
     sep #$10
     {
