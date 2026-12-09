@@ -330,105 +330,22 @@ setuptitle: {
     bpl -
     
     ;============================== load bg1 tilemap =============================
-    ;tilemap to buffer
-    lda #bank(titledata_bg1map)
-    sta p_2
-        
-    lda #titledata_bg1map               ;tilemap pointer
-    sta p_0
-        
-    lda #datasize(titledata_bg1map)     ;tilemap size
-    jsl load_romtolevelbuffer           ;copy tilemap to level buffer
-        
-    ;buffer to vram
-    lda #datasize(titledata_bg1map)     ;tilemap size
-    ldx #!bg1tilemap                    ;destination in vram
-    jsl load_levelbuffertovram          ;dma tilemap to vram
+    %decompress_call(titledata_bg1map, l_decompressionbuffer, bg1tilemap)
     
     ;============================== load bg1 graphics ============================
-    ;graphics to buffer
-    lda #bank(titledata_bg1gfx)
-    sta p_2
-        
-    lda #titledata_bg1gfx
-    sta p_0
-        
-    lda #datasize(titledata_bg1gfx)
-    jsl load_romtobuffer
-    
-    print "decompression test: ", pc
-    
-    ;ldx #titledata_bg1gfx                   ;src ptr
-    ;ldy #l_decompressionbuffer              ;dest ptr
-    ;lda #bank(titledata_bg1gfx)|(bank(l_decompressionbuffer)<<8)
-    ;jsl lz4_decompress
-    
-    ;load title bg1 graphics to vram
-    lda #datasize(titledata_bg1gfx)     ;gfx size
-    ldx #!bg1tiles                      ;destination in vram
-    jsl load_buffertovram               ;dma gfx to vram
+    %decompress_call(titledata_bg1gfx, l_decompressionbuffer, bg1tiles)
     
     ;============================== load bg2 tilemap =============================
-    ;tilemap to buffer
-    lda #bank(titledata_bg2map)
-    sta p_2
-        
-    lda #titledata_bg2map               ;tilemap pointer
-    sta p_0
-        
-    lda #datasize(titledata_bg2map)     ;tilemap size
-    jsl load_romtolevelbuffer           ;copy tilemap to level buffer
-        
-    ;buffer to vram
-    lda #datasize(titledata_bg2map)     ;tilemap size
-    ldx #!bg2tilemap                    ;destination in vram
-    jsl load_levelbuffertovram          ;dma tilemap to vram
+    %decompress_call(titledata_bg2map, l_decompressionbuffer, bg2tilemap)
     
     ;============================== load bg3 graphics ============================
-    ;gfx to buffer
-    lda #bank(titledata_bg3gfx)
-    sta p_2
-        
-    lda #titledata_bg3gfx
-    sta p_0
-        
-    lda #datasize(titledata_bg3gfx)
-    jsl load_romtobuffer
-
-    ;buffer to vram
-    lda #datasize(titledata_bg3gfx)     ;gfx size
-    ldx #!bg3tiles                      ;destination in vram
-    jsl load_buffertovram               ;dma gfx to vram
+    %decompress_call(titledata_bg3gfx, l_decompressionbuffer, bg3tiles)
     
     ;============================== load bg3 tilemap =============================
-    lda #bank(titledata_bg3map)
-    sta p_2
-        
-    lda #titledata_bg3map               ;tilemap pointer
-    sta p_0
-        
-    lda #datasize(titledata_bg3map)     ;tilemap size
-    jsl load_romtolevelbuffer           ;copy tilemap to level buffer
-
-    ;load title bg3 tilemap to vram
-    lda #datasize(titledata_bg3map)     ;tilemap size
-    ldx #!bg3tilemap                    ;destination in vram
-    jsl load_levelbuffertovram          ;dma tilemap to vram
-    
+    %decompress_call(titledata_bg3map, l_decompressionbuffer, bg3tilemap)
     
     ;=================== load title sprite graphics ==============================
-    lda #bank(titledata_spritegfx)
-    sta p_2
-        
-    lda #titledata_spritegfx
-    sta p_0
-        
-    lda #datasize(titledata_spritegfx)
-    jsl load_romtobuffer
-        
-    lda #datasize(titledata_spritegfx)  ;gfx size
-    ldx #!spritegfx                     ;destination in vram
-    jsl load_buffertovram               ;dma gfx to vram
+    %decompress_call(titledata_spritegfx, l_decompressionbuffer, spritegfx)
     
     ;=================== load title sprite palettes ==============================
     

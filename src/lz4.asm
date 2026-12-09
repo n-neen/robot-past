@@ -38,15 +38,22 @@ lz4: {
         ;jsl lz4_decompress
     
     .decompress: {
-        ;RW_assume a8i16
-        sep #$20
-        rep #$10
+        phb
+        
+        phk
+        plb
+        
+        ;RW_assume a8i16        ;move this into routine
+        ;sep #$20
+        ;rep #$10
         jsr .Setup
         
         ;RW a16i16
-        rep #$30
+        ;rep #$30
         jsr .ReadHeader
         jsr .DecodeBlock
+        
+        plb
         rtl
     }
 
@@ -201,7 +208,7 @@ lz4: {
 
 
     .CopyMatch: {
-        sep #$20
+        ;sep #$20
         tay                     ;Length in A
         lda     LZ_dest         ;Copy from dest
         sec
@@ -211,7 +218,7 @@ lz4: {
         
         tya
         clc
-        adc     #$03
+        adc     #$0003
         ldy     LZ_dest
         phb
       ;.if ROM_MAPMODE <> 1
