@@ -881,7 +881,7 @@ loadgame: {
     sta w_level_cameray
     sta w_bg1yscroll
     
-    jsl load_collisionmap
+    jsl load_decompresscollisionmap
     
     jsl obj_clearall
     jsl obj_spawnall
@@ -974,47 +974,13 @@ setupgameoverscreen: {
     ;do vram transfurs
     
     ; ============================= tilemap =============================
-    lda #bank(gameoverdata)     ;tilemap bank
-    sta p_2
-        
-    lda #gameoverdata_map       ;tilemap pointer
-    sta p_0
-        
-    lda #$0800                  ;tilemap size
-    jsl load_romtolevelbuffer   ;copy tilemap to level buffer
-    
-    lda #$0800                  ;tilemap size
-    ldx #!bg1tilemap            ;destination in vram
-    jsl load_levelbuffertovram  ;dma tilemap to vram
+    %decompress_call(gameoverdata_map, l_decompressionbuffer, bg1tilemap)
     
     ; ========================= bg2 tilemap =============================
-    lda #bank(gameoverdata)     ;tilemap bank
-    sta p_2
-        
-    lda #gameoverdata_bg2map    ;tilemap pointer
-    sta p_0
-        
-    lda #$0800                  ;tilemap size
-    jsl load_romtolevelbuffer   ;copy tilemap to level buffer
-   
-    lda #$0800                  ;tilemap size
-    ldx #!bg2tilemap            ;destination in vram
-    jsl load_levelbuffertovram  ;dma tilemap to vram
+    %decompress_call(gameoverdata_bg2map, l_decompressionbuffer, bg2tilemap)
     
     ; =========================== graphics ==============================
-    
-    lda #bank(gameoverdata)             ;graphics bank
-    sta p_2
-    
-    lda #gameoverdata_gfx               ;gfx pointer
-    sta p_0
-    
-    lda #datasize(gameoverdata_gfx)     ;gfx size
-    jsl load_romtobuffer                ;copy gfx to buffer
-    
-    lda #datasize(gameoverdata_gfx)     ;gfx size
-    ldx #!bg1tiles                      ;destination in vram
-    jsl load_buffertovram               ;dma gfx to vram
+    %decompress_call(gameoverdata_gfx, l_decompressionbuffer, bg1tiles)
     
     ; ============================= palette =============================
     

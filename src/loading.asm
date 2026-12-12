@@ -11,42 +11,43 @@ load: {
         phk
         plb
         
-        ;copy tilemap to buffer
         
-        ;this now specifically puts layer 1 tilemap in l_level
+        {   ;========================= tilemap =========================
+            ;copy tilemap to buffer
+            lda w_scene_bank
+            sta p_2
+            
+            lda w_scene_mapptr          ;tilemap pointer
+            sta p_0
+            
+            lda w_scene_tilemapsize     ;tilemap size
+            jsl load_romtolevelbuffer   ;copy tilemap to level buffer
+            
+            ;upload buffer to vram
+            
+            lda w_scene_tilemapsize     ;tilemap size
+            ldx #!bg1tilemap            ;destination in vram
+            jsl load_levelbuffertovram  ;dma tilemap to vram
+        }
         
-        lda w_scene_bank
-        sta p_2
-        
-        lda w_scene_mapptr          ;tilemap pointer
-        sta p_0
-        
-        lda w_scene_tilemapsize     ;tilemap size
-        jsl load_romtolevelbuffer   ;copy tilemap to level buffer
-        
-        ;upload buffer to vram
-        
-        lda w_scene_tilemapsize     ;tilemap size
-        ldx #!bg1tilemap            ;destination in vram
-        jsl load_levelbuffertovram  ;dma tilemap to vram
-        
-        ;copy graphics to buffer
-        
-        lda w_scene_bank            ;contains bank byte in low
-        sta p_2
-        
-        lda w_scene_gfxptr          ;gfx pointer
-        sta p_0
-        
-        lda w_scene_gfxsize         ;gfx size
-        jsl load_romtobuffer        ;copy gfx to buffer
-        
-        ;upload buffer to vram
-        
-        lda w_scene_gfxsize         ;gfx size
-        ldx #!bg1tiles              ;destination in vram
-        jsl load_buffertovram       ;dma gfx to vram
-        
+        {   ;========================= graphics =========================
+            ;copy graphics to buffer
+            
+            lda w_scene_bank            ;contains bank byte in low
+            sta p_2
+            
+            lda w_scene_gfxptr          ;gfx pointer
+            sta p_0
+            
+            lda w_scene_gfxsize         ;gfx size
+            jsl load_romtobuffer        ;copy gfx to buffer
+            
+            ;upload buffer to vram
+            
+            lda w_scene_gfxsize         ;gfx size
+            ldx #!bg1tiles              ;destination in vram
+            jsl load_buffertovram       ;dma gfx to vram
+        }
         ;copy palette to ram buffer
             
         lda w_scene_bank
@@ -95,7 +96,30 @@ load: {
         rtl
     }
     
+    .decompresscollisionmap: {
+        phb
+        phx
+        phy
+        
+        phk
+        plb
+        
+        ldx w_level_collisionmap_ptr                            ;src ptr
+        ldy #l_level_collision                                  ;dest ptr
+        lda #bank(collisionmap)|(bank(l_level_collision)<<8)    ;bank for src:dest
+        jsl lz4_decompress
+        ;returns A = size
+        
+        ply
+        plx
+        plb
+        rtl
+    }
+    
     .collisionmap: {
+        ;pretty sure this is deprecated but who really can say
+        
+        
         ;p_0 = short pointer in collisionmap bank)
         ;print pc
         
